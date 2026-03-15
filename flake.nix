@@ -36,7 +36,7 @@
 
           nativeBuildInputs = with pkgs; [
             pkg-config
-            addOpenGLRunpath
+            addDriverRunpath
           ];
 
           buildInputs = with pkgs; [
@@ -53,7 +53,7 @@
           ];
 
           postFixup = ''
-            addOpenGLRunpath $out/bin/amdgpu_top
+            addDriverRunpath $out/bin/amdgpu_top
           '';
 
           postInstall = ''
