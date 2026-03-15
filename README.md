@@ -9,13 +9,13 @@ Repository: https://codeberg.org/tmichnicki/amdgpu-top-nix
 ### Run without installing
 
 ```sh
-nix run https://codeberg.org/tmichnicki/amdgpu-top-nix
+nix run git+https://codeberg.org/tmichnicki/amdgpu-top-nix
 ```
 
 ### Install into a profile
 
 ```sh
-nix profile install https://codeberg.org/tmichnicki/amdgpu-top-nix
+nix profile add git+https://codeberg.org/tmichnicki/amdgpu-top-nix
 ```
 
 ### NixOS / home-manager
@@ -23,7 +23,7 @@ nix profile install https://codeberg.org/tmichnicki/amdgpu-top-nix
 Add to your flake inputs:
 
 ```nix
-inputs.amdgpu-top.url = "https://codeberg.org/tmichnicki/amdgpu-top-nix";
+inputs.amdgpu-top.url = "git+https://codeberg.org/tmichnicki/amdgpu-top-nix";
 ```
 
 Then add to `environment.systemPackages` or `home.packages`:
@@ -35,7 +35,7 @@ environment.systemPackages = [ inputs.amdgpu-top.packages.${system}.default ];
 ### Development shell
 
 ```sh
-nix develop https://codeberg.org/tmichnicki/amdgpu-top-nix
+nix develop git+https://codeberg.org/tmichnicki/amdgpu-top-nix
 ```
 
 Enters a shell with all build dependencies available for hacking on amdgpu_top.
