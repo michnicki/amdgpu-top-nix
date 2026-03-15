@@ -37,6 +37,7 @@
           nativeBuildInputs = with pkgs; [
             pkg-config
             addDriverRunpath
+            makeWrapper
           ];
 
           buildInputs = with pkgs; [
@@ -54,6 +55,13 @@
 
           postFixup = ''
             addDriverRunpath $out/bin/amdgpu_top
+            wrapProgram $out/bin/amdgpu_top \
+              --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath (with pkgs; [
+                wayland
+                libxkbcommon
+                vulkan-loader
+                libGL
+              ])}
           '';
 
           postInstall = ''
