@@ -36,6 +36,7 @@
 
           nativeBuildInputs = with pkgs; [
             pkg-config
+            addOpenGLRunpath
           ];
 
           buildInputs = with pkgs; [
@@ -50,6 +51,10 @@
             vulkan-loader
             libGL
           ];
+
+          postFixup = ''
+            addOpenGLRunpath $out/bin/amdgpu_top
+          '';
 
           postInstall = ''
             install -Dm644 assets/amdgpu_top.desktop \
