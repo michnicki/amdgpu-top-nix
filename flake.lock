@@ -3,11 +3,11 @@
     "amdgpu-top-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1773091762,
-        "narHash": "sha256-lYKRLUZxIXdloJVNL6ESzKjGU+jSS0cpEv++nJ5Pcys=",
+        "lastModified": 1777013884,
+        "narHash": "sha256-twTxJQ4CCXRjWWPJLwJnTQd+NaF65eXZgCiicoj6qv4=",
         "owner": "Umio-Yasuno",
         "repo": "amdgpu_top",
-        "rev": "9a685afb8cc13cc1d90c97645416656f107b61d0",
+        "rev": "0a71d0c87f1600217eaee2742e310ac7f9d5ec23",
         "type": "github"
       },
       "original": {
