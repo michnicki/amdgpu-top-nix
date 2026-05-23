@@ -14,7 +14,7 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
-        version = "0.11.4";
+        version = "0.11.5";
       in {
         packages.default = pkgs.rustPlatform.buildRustPackage {
           pname = "amdgpu_top";
@@ -25,7 +25,7 @@
           cargoLock = {
             lockFile = amdgpu-top-src + "/Cargo.lock";
             outputHashes = {
-              "libdrm_amdgpu_sys-0.8.13" = "sha256-o1lxkGfZiDC+sSrFLv4wZPaudHNvbByU1kEPvy+zE8c=";
+              "libdrm_amdgpu_sys-0.8.16" = "sha256-6Yb6V5+dD6oWtOnpwEjH+uOcD6+ihvT8nQfQ6ImjSxU=";
             };
           };
 
