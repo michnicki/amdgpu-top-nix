@@ -2,20 +2,20 @@
 
 Nix flake for [amdgpu_top](https://github.com/Umio-Yasuno/amdgpu_top) — a tool to display AMDGPU usage, including performance counters (GRBM/GRBM2), sensors, fdinfo, gpu_metrics, and driver information.
 
-Repository: https://codeberg.org/tmichnicki/amdgpu-top-nix
+Repository: https://github.com/michnicki/amdgpu-top-nix
 
 ## Usage
 
 ### Run without installing
 
 ```sh
-nix run git+https://codeberg.org/tmichnicki/amdgpu-top-nix
+nix run git+https://github.com/michnicki/amdgpu-top-nix
 ```
 
 ### Install into a profile
 
 ```sh
-nix profile add git+https://codeberg.org/tmichnicki/amdgpu-top-nix
+nix profile add git+https://github.com/michnicki/amdgpu-top-nix
 ```
 
 ### NixOS / home-manager
@@ -23,7 +23,7 @@ nix profile add git+https://codeberg.org/tmichnicki/amdgpu-top-nix
 Add to your flake inputs:
 
 ```nix
-inputs.amdgpu-top.url = "git+https://codeberg.org/tmichnicki/amdgpu-top-nix";
+inputs.amdgpu-top.url = "git+https://github.com/michnicki/amdgpu-top-nix";
 ```
 
 Then add to `environment.systemPackages` or `home.packages`:
@@ -35,7 +35,7 @@ environment.systemPackages = [ inputs.amdgpu-top.packages.${system}.default ];
 ### Development shell
 
 ```sh
-nix develop git+https://codeberg.org/tmichnicki/amdgpu-top-nix
+nix develop git+https://github.com/michnicki/amdgpu-top-nix
 ```
 
 Enters a shell with all build dependencies available for hacking on amdgpu_top.
