@@ -1,63 +1,74 @@
 # amdgpu-top-nix
 
-Nix flake for [amdgpu_top](https://github.com/Umio-Yasuno/amdgpu_top) — a tool to display AMDGPU usage, including performance counters (GRBM/GRBM2), sensors, fdinfo, gpu_metrics, and driver information.
+Nix flake for [amdgpu_top](https://github.com/Umio-Yasuno/amdgpu_top), a tool for viewing AMDGPU usage, sensors, fdinfo, gpu metrics, and driver information.
 
-Repository: https://github.com/michnicki/amdgpu-top-nix
+## Package Summary
+
+| Field | Value |
+|---|---|
+| Upstream | [Umio-Yasuno/amdgpu_top](https://github.com/Umio-Yasuno/amdgpu_top) |
+| Packaged version | `0.11.5` |
+| Main program | `amdgpu_top` |
+| Supported systems | Linux |
+| Flake outputs | `packages.${system}.default`, `devShells.${system}.default` |
+
+## Requirements
+
+- Nix with flakes enabled.
+- A Linux system with AMDGPU userspace support.
 
 ## Usage
 
 ### Run without installing
 
-```sh
-nix run git+https://github.com/michnicki/amdgpu-top-nix
+```bash
+nix run github:michnicki/amdgpu-top-nix
+```
+
+### Build
+
+```bash
+nix build github:michnicki/amdgpu-top-nix
 ```
 
 ### Install into a profile
 
-```sh
-nix profile add git+https://github.com/michnicki/amdgpu-top-nix
+```bash
+nix profile install github:michnicki/amdgpu-top-nix
 ```
 
-### NixOS / home-manager
+### Use in a NixOS or home-manager module
 
-Add to your flake inputs:
+After adding `inputs.amdgpu-top-nix.url = "github:michnicki/amdgpu-top-nix";` to your flake, add the package to your module:
 
 ```nix
-inputs.amdgpu-top.url = "git+https://github.com/michnicki/amdgpu-top-nix";
+{ inputs, pkgs, ... }: {
+  environment.systemPackages = [
+    inputs.amdgpu-top-nix.packages.${pkgs.system}.default
+  ];
+}
 ```
 
-Then add to `environment.systemPackages` or `home.packages`:
+For home-manager, add the same package to `home.packages`.
 
-```nix
-environment.systemPackages = [ inputs.amdgpu-top.packages.${system}.default ];
+## Development
+
+Enter the development shell to get the package build inputs:
+
+```bash
+nix develop github:michnicki/amdgpu-top-nix
 ```
-
-### Development shell
-
-```sh
-nix develop git+https://github.com/michnicki/amdgpu-top-nix
-```
-
-Enters a shell with all build dependencies available for hacking on amdgpu_top.
 
 ## Updating
 
-To pull the latest commit from upstream:
+Use the update helper from the repository root:
 
-```sh
-nix flake update amdgpu-top-src
+```bash
+./scripts/update-amdgpu-top.sh [--dry-run]
 ```
 
-To update all inputs:
+The script fetches the latest upstream release, updates `amdgpu-top-src`, resolves any Cargo git dependency hashes, verifies the build, and commits the bump. With `--dry-run`, it skips pushing.
 
-```sh
-nix flake update
-```
+## License
 
-After updating `amdgpu-top-src`, you may need to update `version` and the `outputHashes` entry for `libdrm_amdgpu_sys` in `flake.nix` if those change upstream.
-
-## Build details
-
-- Source: `github:Umio-Yasuno/amdgpu_top` (pinned in `flake.lock`)
-- Features: `libdrm_link`, `tui`, `gui`, `json` (the upstream `package` feature set; `git_version` is excluded as it requires a `.git` directory at build time)
-- Installs: binary, desktop entries, AppStream metainfo, and man page
+amdgpu_top is licensed under MIT. See the [upstream license](https://github.com/Umio-Yasuno/amdgpu_top/blob/main/LICENSE).
